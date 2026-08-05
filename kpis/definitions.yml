@@ -1,0 +1,93 @@
+# Governed KPI registry. Every KPI is defined exactly once, here.
+# The compiler in src/nhs_stats/semantic.py turns each entry into DuckDB SQL
+# executed over the admissions frame, so reports, tests and benchmarks all
+# compute from this single source of truth. Run `nhs-stats kpi lint` after
+# editing this file.
+version: 1
+table: admissions
+base_columns:
+  - admission_id
+  - admission_date
+  - week_start
+  - provider_code
+  - specialty
+  - is_emergency
+  - is_weekend
+  - los_days
+  - readmitted_28d
+  - beds
+
+kpis:
+  - name: emergency_admission_rate
+    label: Emergency admission rate
+    description: Share of admissions flagged as emergency rather than elective.
+    formula: SUM(is_emergency) * 1.0 / COUNT(*)
+    grain: week
+    dimensions: [provider_code, specialty]
+    format: percent
+    owner: mallika.chunduru
+    caveats:
+      - The denominator includes elective activity, so a fall in elective
+        admissions raises this rate without any change in emergency demand.
+
+  - name: mean_length_of_stay
+    label: Mean length of stay
+    description: Arithmetic mean of length of stay in days.
+    formula: AVG(los_days)
+    grain: week
+    dimensions: [provider_code, specialty]
+    format: days
+    owner: mallika.chunduru
+    caveats:
+      - Length of stay is heavily right skewed, so the mean is pulled up by a
+        small number of long stayers. Read it next to the median.
+
+  - name: median_length_of_stay
+    label: Median length of stay
+    description: Median length of stay in days.
+    formula: MEDIAN(los_days)
+    grain: week
+    dimensions: [provider_code, specialty]
+    format: days
+    owner: mallika.chunduru
+    caveats:
+      - Medians do not aggregate. The median of weekly medians is not the
+        monthly median, always recompute from record level at the target grain.
+
+  - name: readmission_rate_28d
+    label: 28 day readmission rate
+    description: Share of admissions followed by a readmission within 28 days.
+    formula: SUM(readmitted_28d) * 1.0 / COUNT(*)
+    grain: week
+    dimensions: [provider_code, specialty]
+    format: percent
+    owner: mallika.chunduru
+    caveats:
+      - The 28 day window right censors the last four weeks of the series.
+      - Not case mix adjusted. Do not rank providers on the raw rate, use the
+        funnel plot which accounts for denominator size and overdispersion.
+
+  - name: bed_occupancy_proxy
+    label: Bed occupancy proxy
+    description: Occupied bed days over available bed days within the week.
+    formula: SUM(los_days) / (MAX(beds) * 7.0)
+    grain: week
+    dimensions: [provider_code]
+    format: ratio
+    owner: mallika.chunduru
+    caveats:
+      - A proxy only. It books all bed days into the admission week and
+        ignores transfers, so values can exceed 1 in surge weeks.
+      - Only valid at provider grain because beds is a provider attribute.
+
+  - name: weekend_admission_share
+    label: Weekend admission share
+    description: Share of admissions arriving on Saturday or Sunday.
+    formula: SUM(is_weekend) * 1.0 / COUNT(*)
+    grain: week
+    dimensions: [provider_code, specialty]
+    format: percent
+    owner: mallika.chunduru
+    caveats:
+      - A uniform week would give 2 in 7, about 28.6 percent. Compare against
+        that baseline, not against zero.
