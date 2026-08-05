@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-08-05T21:26:03+00:00",
+  "machine": {
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "cpu_count": 2
+  },
+  "seed": 42,
+  "runs": [
+    {
+      "scale": 1.0,
+      "rows": 155878,
+      "csv_megabytes": 9.6,
+      "stages_seconds": {
+        "generate_and_save": 0.868,
+        "load_csv": 0.174,
+        "kpi_compute_all_weekly": 0.25,
+        "trend_all_providers": 0.649,
+        "changepoint_all_providers": 0.144,
+        "variance_decomposition": 0.045,
+        "seasonality_weekday_and_month": 0.05,
+        "funnel_readmission": 0.014,
+        "report": 2.583,
+        "validate": 1.021
+      },
+      "total_seconds": 5.798,
+      "validation_all_passed": true
+    },
+    {
+      "scale": 10.0,
+      "rows": 1557804,
+      "csv_megabytes": 98.5,
+      "stages_seconds": {
+        "generate_and_save": 10.209,
+        "load_csv": 1.676,
+        "kpi_compute_all_weekly": 0.626,
+        "trend_all_providers": 1.574,
+        "changepoint_all_providers": 1.079,
+        "variance_decomposition": 0.228,
+        "seasonality_weekday_and_month": 0.108,
+        "funnel_readmission": 0.101,
+        "report": 7.473,
+        "validate": 4.52
+      },
+      "total_seconds": 27.594,
+      "validation_all_passed": true
+    }
+  ]
+}
