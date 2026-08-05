@@ -61,7 +61,13 @@ def decompose(plan: pd.DataFrame, actual: pd.DataFrame, segment_col: str = "segm
     sum_actual_vol = float(merged["volume_actual"].sum())
 
     volume_effect = (sum_actual_vol - sum_plan_vol) * (plan_total / sum_plan_vol)
-    merged["mix_effect"] = (merged["volume_actual"] - merged["volume_plan"]) * merged["rate_plan"]
+    # Mix compares actual volumes to plan volumes SCALED to the actual total.
+    # Comparing against raw plan volumes double counts the volume shift,
+    # because the overall growth is embedded in every segment.
+    scaling = sum_actual_vol / sum_plan_vol
+    merged["mix_effect"] = (
+        merged["volume_actual"] - merged["volume_plan"] * scaling
+    ) * merged["rate_plan"]
     merged["rate_effect"] = merged["volume_actual"] * (
         merged["rate_actual"] - merged["rate_plan"]
     )
