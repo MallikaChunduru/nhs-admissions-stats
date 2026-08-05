@@ -102,3 +102,10 @@ def test_occupancy_proxy_plausible(session_data):
     out = compute(df, reg, "bed_occupancy_proxy")
     assert out["value"].between(0.2, 2.5).all()
     assert 0.7 < out["value"].median() < 1.3
+
+
+def test_pointwise_only_flag_is_parsed(session_data):
+    cfg, _, _ = session_data
+    reg = load_registry(cfg.kpi_file)
+    assert reg.get("bed_occupancy_proxy").pointwise_only is True
+    assert reg.get("mean_length_of_stay").pointwise_only is False

@@ -42,6 +42,9 @@ class Kpi:
     format: str
     owner: str
     caveats: tuple[str, ...]
+    pointwise_only: bool = False
+    """True when the formula is only valid at its declared grain and
+    dimensions, for example a ratio built on a group-level attribute."""
 
 
 @dataclass(frozen=True)
@@ -73,6 +76,7 @@ def registry_from_dict(data: dict) -> Registry:
             format=str(item.get("format", "")),
             owner=str(item.get("owner", "")),
             caveats=tuple(item.get("caveats", []) or []),
+            pointwise_only=bool(item.get("pointwise_only", False)),
         )
         for item in data.get("kpis", [])
     )

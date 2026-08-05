@@ -167,9 +167,14 @@ def build_report(cfg: Config) -> Path:
     add("")
     rows = []
     for kpi in registry.kpis:
-        overall = compute(df, registry, kpi.name, grain="overall", dimensions=[])
-        rows.append({"KPI": kpi.label, "value": format_value(overall.loc[0, "value"], kpi.format),
-                     "owner": kpi.owner})
+        if kpi.pointwise_only:
+            # only valid at its declared grain, so summarise the weekly values
+            per_grain = compute(df, registry, kpi.name)
+            value = f"{format_value(per_grain['value'].median(), kpi.format)} (median weekly)"
+        else:
+            overall = compute(df, registry, kpi.name, grain="overall", dimensions=[])
+            value = format_value(overall.loc[0, "value"], kpi.format)
+        rows.append({"KPI": kpi.label, "value": value, "owner": kpi.owner})
     add(md_table(pd.DataFrame(rows)))
     add("")
     add("KPI caveats, from kpis/definitions.yml:")

@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-08-05T21:22:23+00:00",
+  "dataset": {
+    "simulation": true,
+    "seed": 42,
+    "rows": 155878,
+    "providers": 8,
+    "weeks": 156
+  },
+  "checks": [
+    {
+      "name": "changepoint_recovered",
+      "passed": true,
+      "detail": {
+        "true_week_index": 94,
+        "detected_week_index": 93,
+        "error_weeks": 1,
+        "tolerance_weeks": 4
+      }
+    },
+    {
+      "name": "trend_direction_correct",
+      "passed": true,
+      "detail": {
+        "expected": "increasing",
+        "call": "increasing",
+        "relative_change": 0.6771,
+        "mk_p_value": 1.479677023058841e-64
+      }
+    },
+    {
+      "name": "no_false_trend_calls_on_stable_providers",
+      "passed": true,
+      "detail": {
+        "false_calls": {},
+        "stable_providers_checked": 6
+      }
+    },
+    {
+      "name": "variance_components_reconcile",
+      "passed": true,
+      "detail": {
+        "total_variance_bed_days": 27955.6,
+        "volume_effect": 28083.27,
+        "mix_effect": 453.31,
+        "rate_effect": -580.98,
+        "reconciliation_residual": -3.637978807091713e-11
+      }
+    },
+    {
+      "name": "funnel_flags_injected_outlier",
+      "passed": true,
+      "detail": {
+        "expected_outlier": "P07",
+        "flagged": [
+          "P07"
+        ],
+        "phi": 31.772,
+        "pooled_rate": 0.1254
+      }
+    },
+    {
+      "name": "weekend_deficit_detected",
+      "passed": true,
+      "detail": {
+        "saturday_rate_ratio": 0.6991,
+        "injected_ratio": 0.697,
+        "saturday_ci": [
+          0.6859,
+          0.7126
+        ]
+      }
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "all_passed": true
+}

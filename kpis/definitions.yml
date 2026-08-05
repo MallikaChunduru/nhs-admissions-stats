@@ -73,6 +73,7 @@ kpis:
     formula: SUM(los_days) / (MAX(beds) * 7.0)
     grain: week
     dimensions: [provider_code]
+    pointwise_only: true
     format: ratio
     owner: mallika.chunduru
     caveats:
