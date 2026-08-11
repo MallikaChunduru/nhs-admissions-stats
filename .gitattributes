@@ -1,0 +1,8 @@
+# GitHub computes the language bar with Linguist, which hides "data" languages
+# (SQL and YAML among them) unless a repository opts them back in. Without the
+# rules below this repo reports as 100 percent Python, which is not what the
+# work actually is. Only genuinely authored files are opted in: CI workflow
+# files and generated fixtures stay out so the bar is not padded.
+
+# kpis/definitions.yml is the governed semantic layer, compiled to SQL at runtime.
+kpis/*.yml linguist-detectable=true
