@@ -72,9 +72,19 @@ nhs-stats validate                 # known-answer checks -> reports/validation.j
 
 Everything is configurable through environment variables (`NHS_STATS_SEED`, `NHS_STATS_WEEKS`, `NHS_STATS_PROVIDERS`, `NHS_STATS_SCALE`, `NHS_STATS_ROOT`, ...); defaults reproduce the committed artifacts exactly. Tests: `pytest --cov=nhs_stats --cov-report=term`.
 
+## Sample output
+
+![Terminal capture of nhs-stats kpi lint and nhs-stats validate, ending with 6 of 6 known-answer checks passed](docs/images/cli_lint_validate.png)
+
+Verbatim output of the governance lint (6 KPIs, 0 issues) and the known-answer validation suite on the committed seeded dataset (155,878 rows), ending with `"passed": 6, "total": 6`. The middle of the validate output is elided in the image; the full JSON is committed at [reports/validation.json](reports/validation.json). Regenerate with `python scripts/make_readme_images.py`.
+
 ![28 day readmission funnel by provider](reports/figures/funnel_readmission.png)
 
-The committed funnel plot above shows the injected outlier P07 as the only provider outside the widened 99.8 percent limits, with the overdispersion factor printed in the title. The STL decomposition for the injected-trend provider is committed at [reports/figures/stl_P03.png](reports/figures/stl_P03.png).
+The committed funnel plot above shows the injected outlier P07 as the only provider outside the widened 99.8 percent limits, with the overdispersion factor printed in the title. The STL decomposition for the injected-trend provider is below.
+
+![STL decomposition of weekly admissions for provider P03, showing trend, seasonal and residual components](reports/figures/stl_P03.png)
+
+Both figures are produced by `nhs-stats report` from the committed seeded dataset, not drawn by hand.
 
 ## Performance under load
 
