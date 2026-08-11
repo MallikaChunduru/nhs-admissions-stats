@@ -2,7 +2,7 @@
 
 **A governed KPI semantic layer plus a validated statistical engine for hospital admissions: on a labeled 156 week simulation it recovers the injected changepoint to within 1 week, flags exactly the one injected outlier provider, and passes 6 of 6 known-answer validation checks.**
 
-[![CI](https://github.com/chundurumallika04/nhs-admissions-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/chundurumallika04/nhs-admissions-stats/actions/workflows/ci.yml)
+[![CI](https://github.com/MallikaChunduru/nhs-admissions-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/MallikaChunduru/nhs-admissions-stats/actions/workflows/ci.yml)
 [![coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)](#quickstart)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![validation](https://img.shields.io/badge/known--answer_checks-6%2F6_passed-brightgreen)](reports/validation.json)
@@ -57,7 +57,7 @@ Provenance of the statistics, so credit lands where it belongs:
 ## Quickstart
 
 ```bash
-git clone https://github.com/chundurumallika04/nhs-admissions-stats.git
+git clone https://github.com/MallikaChunduru/nhs-admissions-stats.git
 cd nhs-admissions-stats
 python -m venv .venv && source .venv/bin/activate
 pip install --upgrade pip && pip install -e .
